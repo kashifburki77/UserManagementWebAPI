@@ -26,7 +26,6 @@
   <ItemGroup>
     <Folder Include="Repositories\Interfaces\" />
     <Folder Include="Repositories\Implementation\" />
-    <Folder Include="Services\Interfaces\" />
     <Folder Include="Services\Implementation\" />
   </ItemGroup>
 
