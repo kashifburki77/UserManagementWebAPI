@@ -7,3 +7,4 @@ namespace UserManagementWebAPI.Services.Interfaces
         public Task CreateUser(CreateUserDTO request);
     }
 }
+ 
