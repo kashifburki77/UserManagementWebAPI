@@ -16,16 +16,31 @@ namespace UserManagementWebAPI.Controllers
 
         public UserController(IUserService service)
         {
-            this._service = service;   
+            this._service = service;
         }
 
         [HttpPost]
         [Route("CreateUser")]
-        public IActionResult CreateUser(CreateUserDTO request)
+        public async Task<IActionResult> CreateUser(CreateUserDTO request)
         {
-           
-           _service.CreateUser(request);
-            return Ok(request);
+
+            await _service.CreateUser(request);
+            return Ok();
+        }
+
+        [HttpPut("UpdateUser/{UserId:guid}")]
+        public async Task<IActionResult> UpdateUser(Guid UserId,[FromBody] UpdateUserDTO request)
+        {
+         var updateuser = await _service.UpdateUser(UserId, request); 
+            if(updateuser == null)
+            {
+                return NotFound();
+            }
+
+            else
+            {
+                return Ok(updateuser);
+            }
         }
     }
 }

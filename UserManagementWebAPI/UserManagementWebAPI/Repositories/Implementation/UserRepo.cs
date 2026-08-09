@@ -1,4 +1,6 @@
-﻿using UserManagementWebAPI.Data;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using UserManagementWebAPI.Data;
+using UserManagementWebAPI.DTO_s;
 using UserManagementWebAPI.Entities;
 using UserManagementWebAPI.Repositories.Interfaces;
 
@@ -15,9 +17,24 @@ namespace UserManagementWebAPI.Repositories.Implementation
 
         public async Task CreateUser(User user)
         {
-           await _context.User.AddAsync(user);
-           await _context.SaveChangesAsync();
+            
+                await _context.User.AddAsync(user);
+                await _context.SaveChangesAsync();
+              
         }
 
+
+
+        public async Task<User>  UpdateUser(User user)
+        {
+           await _context.SaveChangesAsync();
+            return user;
+          
+        }
+
+        public async Task<User> GetUserById(Guid UserId)
+        {
+            return await _context.User.FindAsync(UserId);
+        }
     }
 }

@@ -12,7 +12,7 @@ using UserManagementWebAPI.Data;
 namespace UserManagementWebAPI.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260722093350_Init")]
+    [Migration("20260807114606_Init")]
     partial class Init
     {
         /// <inheritdoc />

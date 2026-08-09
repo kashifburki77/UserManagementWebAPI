@@ -28,7 +28,7 @@ namespace UserManagementWebAPI.Middleware
             {
                 Status = (int)HttpStatusCode.InternalServerError,
                 Title = " Internal Server Error",
-                Detail = "An Internal Server Error has Occurred, Please try again Later",
+                Detail = ex.ToString(),
                 Type = "http://httpstatuses.com/500",
                 Instance = context.Request.Path,
 

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using UserManagementWebAPI.Data;
+using UserManagementWebAPI.DTO_s.AutoMapper;
 using UserManagementWebAPI.Repositories.Implementation;
 using UserManagementWebAPI.Repositories.Interfaces;
 using UserManagementWebAPI.Services.Implementation;
@@ -17,7 +18,8 @@ namespace UserManagementWebAPI.Extensions
             service.AddDbContext<ApplicationDbContext>(option => option.UseSqlServer(manager.GetConnectionString("DefaultConnection")));
             service.AddControllers();
             service.AddSwaggerGen();
-            service.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            service.AddAutoMapper(typeof(MyAutomapper));
+            service.AddScoped<IPasswordEncrypter, PasswordEncrypter>();
                    
 
             return service;

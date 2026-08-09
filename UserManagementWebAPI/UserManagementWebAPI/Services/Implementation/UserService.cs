@@ -1,5 +1,8 @@
 ﻿using AutoMapper;
+using AutoMapper.Features;
+using Microsoft.AspNetCore.Http.HttpResults;
 using UserManagementWebAPI.DTO_s;
+using UserManagementWebAPI.DTO_s.AutoMapper;
 using UserManagementWebAPI.Entities;
 using UserManagementWebAPI.Repositories.Implementation;
 using UserManagementWebAPI.Repositories.Interfaces;
@@ -10,18 +13,44 @@ namespace UserManagementWebAPI.Services.Implementation
     public class UserService : IUserService
     {
         private readonly IUserRepo _userrepo;
-        private readonly IMapper _mapper;
-        public UserService(IUserRepo userrepo, IMapper mapper)
+        private readonly IPasswordEncrypter _ipasswordencrypter;
+
+      
+        public UserService(IUserRepo userrepo, IPasswordEncrypter ipasswordencrypter)
         {
             _userrepo = userrepo;
-            _mapper = mapper;
+            _ipasswordencrypter = ipasswordencrypter;
         }
-        public Task CreateUser(CreateUserDTO request)
+        public async Task CreateUser(CreateUserDTO request)
         {
 
-            var user = _mapper.Map<User>(request);
-           return _userrepo.CreateUser(user);
+            var user = request.Map();
+           await _ipasswordencrypter.CreateHashandSalt(request.Password, out byte[] hash, out byte[] salt);
+            user.PasswordHash = hash;
+            user.PasswordSalt = salt; 
+           await _userrepo.CreateUser(user);  
             
+        }
+
+
+
+      
+
+       public async Task<User> UpdateUser(Guid UserId, UpdateUserDTO dto)
+        {
+             var user = await _userrepo.GetUserById(UserId);
+
+             if (user == null)
+             return null;
+
+             user.FullName = dto.FullName;
+             user.UserName = dto.UserName;
+             user.Email = dto.Email;
+             user.Address = dto.Address;
+             user.Contact = dto.Contact;
+         
+             return await _userrepo.UpdateUser(user);
+
         }
     }
 }

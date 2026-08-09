@@ -6,7 +6,7 @@ namespace UserManagementWebAPI.DTO_s.AutoMapper
     {
         public static User Map(this CreateUserDTO dto)
         {
-            return new User
+              User user = new User
             {
                 UserId = Guid.NewGuid(),
                 FullName = dto.FullName,
@@ -14,9 +14,9 @@ namespace UserManagementWebAPI.DTO_s.AutoMapper
                 Email = dto.Email,
                 Address = dto.Address,
                 Contact = dto.Contact,
-                
-
             };
+                return user;
+
         }
     }
 }
