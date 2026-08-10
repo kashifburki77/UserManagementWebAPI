@@ -42,5 +42,21 @@ namespace UserManagementWebAPI.Controllers
                 return Ok(updateuser);
             }
         }
+
+
+        [HttpDelete("DeleteUser/{UserId:guid}")]
+        public async Task<IActionResult> DeleteUser(Guid UserId)
+        {
+
+         var user =  await _service.DeleteUser(UserId);
+            if (!user)
+            
+                return NotFound();
+            
+
+            return Ok("User Has been Deleted Successfully");
+        }
+
+
     }
 }

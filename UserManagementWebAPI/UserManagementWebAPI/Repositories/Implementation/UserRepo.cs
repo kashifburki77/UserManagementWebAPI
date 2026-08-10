@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
 using UserManagementWebAPI.Data;
 using UserManagementWebAPI.DTO_s;
 using UserManagementWebAPI.Entities;
@@ -35,6 +36,22 @@ namespace UserManagementWebAPI.Repositories.Implementation
         public async Task<User> GetUserById(Guid UserId)
         {
             return await _context.User.FindAsync(UserId);
+        }
+
+        public async Task<bool> DeleteUser(Guid UserId)
+        {
+          var user =  await _context.User.FindAsync(UserId);
+            if (user == null)
+            {
+                return false;
+
+            }
+
+           _context.User.Remove(user);
+          await  _context.SaveChangesAsync();
+
+            return true;
+                
         }
     }
 }

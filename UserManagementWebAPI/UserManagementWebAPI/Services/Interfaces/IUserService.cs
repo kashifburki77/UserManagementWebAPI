@@ -7,6 +7,7 @@ namespace UserManagementWebAPI.Services.Interfaces
     {
         public Task CreateUser(CreateUserDTO request);
         public Task<User> UpdateUser(Guid UserId, UpdateUserDTO dto);
+        public Task<bool> DeleteUser(Guid UserId);
     }
 }
  

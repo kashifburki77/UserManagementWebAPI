@@ -31,9 +31,6 @@ namespace UserManagementWebAPI.Services.Implementation
            await _userrepo.CreateUser(user);  
             
         }
-
-
-
       
 
        public async Task<User> UpdateUser(Guid UserId, UpdateUserDTO dto)
@@ -51,6 +48,11 @@ namespace UserManagementWebAPI.Services.Implementation
          
              return await _userrepo.UpdateUser(user);
 
+        }
+
+        public async Task<bool> DeleteUser(Guid UserId)
+        {
+            return await _userrepo.DeleteUser(UserId);
         }
     }
 }

@@ -8,5 +8,7 @@ namespace UserManagementWebAPI.Repositories.Interfaces
         public Task CreateUser(User user);
         public Task<User> UpdateUser(User user);
         public Task<User> GetUserById(Guid UserId);
+
+        public Task<bool> DeleteUser(Guid UserId);
     }
 }
