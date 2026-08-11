@@ -54,5 +54,10 @@ namespace UserManagementWebAPI.Services.Implementation
         {
             return await _userrepo.DeleteUser(UserId);
         }
+
+        public Task<List<User>> GetAllUser()
+        {
+          return _userrepo.GetAllUser();
+        }
     }
 }

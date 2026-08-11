@@ -53,5 +53,10 @@ namespace UserManagementWebAPI.Repositories.Implementation
             return true;
                 
         }
+
+        public async Task<List<User>> GetAllUser()
+        {
+          return await _context.User.ToListAsync();
+        }
     }
 }

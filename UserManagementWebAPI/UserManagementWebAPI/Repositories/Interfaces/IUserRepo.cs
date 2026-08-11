@@ -10,5 +10,7 @@ namespace UserManagementWebAPI.Repositories.Interfaces
         public Task<User> GetUserById(Guid UserId);
 
         public Task<bool> DeleteUser(Guid UserId);
+
+        public Task<List<User>> GetAllUser();
     }
 }

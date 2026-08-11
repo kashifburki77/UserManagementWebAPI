@@ -57,6 +57,13 @@ namespace UserManagementWebAPI.Controllers
             return Ok("User Has been Deleted Successfully");
         }
 
+        [HttpGet("GetAllUser")]
+        public async Task <IActionResult> GetAllUser()
+        {
+          var user = await _service.GetAllUser();
+            return Ok(user);
+        }
+
 
     }
 }
